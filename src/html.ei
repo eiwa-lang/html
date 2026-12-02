@@ -52,10 +52,13 @@ type HeadBuilder(var content: String = "") {
         content = "$content<title>${escapeHtml(text)}</title>"
     }
 
-    fun meta(name: String = "", contentValue: String = "", charset: String = "", httpEquiv: String = "") {
+    fun meta(name: String = "", contentValue: String = "", charset: String = "", httpEquiv: String = "", property: String = "") {
         var attrs = ""
         if (name != "") {
             attrs = "$attrs name=\"${escapeHtml(name)}\""
+        }
+        if (property != "") {
+            attrs = "$attrs property=\"${escapeHtml(property)}\""
         }
         if (contentValue != "") {
             attrs = "$attrs content=\"${escapeHtml(contentValue)}\""
@@ -481,9 +484,9 @@ type BodyBuilder(var content: String = "") {
         if (src != "") {
             attrStr = "$attrStr src=\"${escapeHtml(src)}\""
         }
-        if (alt != "") {
-            attrStr = "$attrStr alt=\"${escapeHtml(alt)}\""
-        }
+        // alt is not optional in HTML: an empty value is the decorative image
+        // contract, and the attribute must still be present.
+        attrStr = "$attrStr alt=\"${escapeHtml(alt)}\""
         if (class != "") {
             attrStr = "$attrStr class=\"${escapeHtml(class)}\""
         }
@@ -682,10 +685,14 @@ type BodyBuilder(var content: String = "") {
     }
 }
 
-fun html(init: HTMLBuilder.() -> Void): String {
+fun html(lang: String = "", init: HTMLBuilder.() -> Void): String {
     val builder = HTMLBuilder()
     init(builder)
-    return "<!DOCTYPE html><html>${builder.content}</html>"
+    var root = "<html>"
+    if (lang != "") {
+        root = "<html lang=\"${escapeHtml(lang)}\">"
+    }
+    return "<!DOCTYPE html>$root${builder.content}</html>"
 }
 
 fun fragment(init: BodyBuilder.() -> Void): String {

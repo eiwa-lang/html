@@ -116,3 +116,40 @@ test "html_framework: canvas renders with class, id and attrs" {
     }
     assert(page.indexOf("<canvas class=\"w-full h-full\" id=\"editor-canvas\"></canvas>") >= 0)
 }
+
+test "html_framework: lang goes into the html element" {
+    val page = html(lang = "pt-BR") {
+        body { write("x") }
+    }
+    assert(page.indexOf("<!DOCTYPE html><html lang=\"pt-BR\">") == 0)
+}
+
+test "html_framework: lang is escaped and omitted when empty" {
+    val plain = html { body { write("x") } }
+    assert(plain.indexOf("<html>") >= 0)
+    assert(plain.indexOf("lang=") < 0)
+    val escaped = html(lang = "pt\"BR") { body { write("x") } }
+    assert(escaped.indexOf("lang=\"pt&quot;BR\"") >= 0)
+}
+
+test "html_framework: img always carries alt, empty means decorative" {
+    val page = html {
+        body {
+            img(src = "/decor.png")
+            img(src = "/photo.png", alt = "Foto")
+        }
+    }
+    assert(page.indexOf("<img src=\"/decor.png\" alt=\"\" />") >= 0)
+    assert(page.indexOf("<img src=\"/photo.png\" alt=\"Foto\" />") >= 0)
+}
+
+test "html_framework: meta accepts property for Open Graph" {
+    val page = html {
+        head {
+            meta(property = "og:title", contentValue = "Avenun")
+            meta(name = "description", contentValue = "Resumo")
+        }
+    }
+    assert(page.indexOf("<meta property=\"og:title\" content=\"Avenun\" />") >= 0)
+    assert(page.indexOf("<meta name=\"description\" content=\"Resumo\" />") >= 0)
+}
