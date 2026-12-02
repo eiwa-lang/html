@@ -153,3 +153,15 @@ test "html_framework: meta accepts property for Open Graph" {
     assert(page.indexOf("<meta property=\"og:title\" content=\"Avenun\" />") >= 0)
     assert(page.indexOf("<meta name=\"description\" content=\"Resumo\" />") >= 0)
 }
+
+test "html_framework: preload link carries as and fetchpriority" {
+    val page = html {
+        head {
+            link("preload", "/static/hero.webp", asDest = "image", fetchPriority = "high")
+            link("stylesheet", "/static/app.css")
+        }
+    }
+    assert(page.indexOf("<link rel=\"preload\" href=\"/static/hero.webp\" as=\"image\" fetchpriority=\"high\" />") >= 0)
+    assert(page.indexOf("<link rel=\"stylesheet\" href=\"/static/app.css\" />") >= 0)
+    assert(page.indexOf("as=") == page.indexOf("as=\"image\""))
+}

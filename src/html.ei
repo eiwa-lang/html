@@ -72,7 +72,7 @@ type HeadBuilder(var content: String = "") {
         content = "$content<meta$attrs />"
     }
 
-    fun link(rel: String = "", href: String = "", linkType: String = "", sizes: String = "", crossOrigin: String = "") {
+    fun link(rel: String = "", href: String = "", linkType: String = "", sizes: String = "", crossOrigin: String = "", asDest: String = "", fetchPriority: String = "") {
         var attrs = ""
         if (rel != "") {
             attrs = "$attrs rel=\"${escapeHtml(rel)}\""
@@ -88,6 +88,14 @@ type HeadBuilder(var content: String = "") {
         }
         if (crossOrigin != "") {
             attrs = "$attrs crossorigin=\"${escapeHtml(crossOrigin)}\""
+        }
+        // Preload only applies to the destination named by as; fetchpriority
+        // decides when it competes with the critical path.
+        if (asDest != "") {
+            attrs = "$attrs as=\"${escapeHtml(asDest)}\""
+        }
+        if (fetchPriority != "") {
+            attrs = "$attrs fetchpriority=\"${escapeHtml(fetchPriority)}\""
         }
         content = "$content<link$attrs />"
     }
