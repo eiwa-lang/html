@@ -165,3 +165,12 @@ test "html_framework: preload link carries as and fetchpriority" {
     assert(page.indexOf("<link rel=\"stylesheet\" href=\"/static/app.css\" />") >= 0)
     assert(page.indexOf("as=") == page.indexOf("as=\"image\""))
 }
+
+test "html_framework: script can load async" {
+    val page = html {
+        head {
+            script(src = "https://cdn.example/tag.js", asyncLoad = true)
+        }
+    }
+    assert(page.indexOf("<script src=\"https://cdn.example/tag.js\" async=\"async\"></script>") >= 0)
+}

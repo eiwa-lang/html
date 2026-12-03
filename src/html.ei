@@ -100,13 +100,18 @@ type HeadBuilder(var content: String = "") {
         content = "$content<link$attrs />"
     }
 
-    fun script(src: String = "", scriptType: String = "", defer: Bool = false, raw: String = "") {
+    fun script(src: String = "", scriptType: String = "", defer: Bool = false, raw: String = "", asyncLoad: Bool = false) {
         var attrs = ""
         if (src != "") {
             attrs = "$attrs src=\"${escapeHtml(src)}\""
         }
         if (scriptType != "") {
             attrs = "$attrs type=\"${escapeHtml(scriptType)}\""
+        }
+        // Named asyncLoad because `async` is a keyword in Eiwa; the rendered
+        // attribute is the standard async.
+        if (asyncLoad) {
+            attrs = "$attrs async=\"async\""
         }
         if (defer) {
             attrs = "$attrs defer=\"defer\""
@@ -674,13 +679,18 @@ type BodyBuilder(var content: String = "") {
         content = "$content<textarea$attrStr>${builder.content}</textarea>"
     }
 
-    fun script(src: String = "", scriptType: String = "", defer: Bool = false, raw: String = "") {
+    fun script(src: String = "", scriptType: String = "", defer: Bool = false, raw: String = "", asyncLoad: Bool = false) {
         var attrs = ""
         if (src != "") {
             attrs = "$attrs src=\"${escapeHtml(src)}\""
         }
         if (scriptType != "") {
             attrs = "$attrs type=\"${escapeHtml(scriptType)}\""
+        }
+        // Named asyncLoad because `async` is a keyword in Eiwa; the rendered
+        // attribute is the standard async.
+        if (asyncLoad) {
+            attrs = "$attrs async=\"async\""
         }
         if (defer) {
             attrs = "$attrs defer=\"defer\""
