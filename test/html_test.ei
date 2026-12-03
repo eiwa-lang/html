@@ -174,3 +174,12 @@ test "html_framework: script can load async" {
     }
     assert(page.indexOf("<script src=\"https://cdn.example/tag.js\" async=\"async\"></script>") >= 0)
 }
+
+test "html_framework: alternate link carries hreflang" {
+    val page = html {
+        head {
+            link("alternate", "https://example.com/en/page", hrefLang = "en")
+        }
+    }
+    assert(page.indexOf("<link rel=\"alternate\" href=\"https://example.com/en/page\" hreflang=\"en\" />") >= 0)
+}

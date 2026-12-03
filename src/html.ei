@@ -72,7 +72,7 @@ type HeadBuilder(var content: String = "") {
         content = "$content<meta$attrs />"
     }
 
-    fun link(rel: String = "", href: String = "", linkType: String = "", sizes: String = "", crossOrigin: String = "", asDest: String = "", fetchPriority: String = "") {
+    fun link(rel: String = "", href: String = "", linkType: String = "", sizes: String = "", crossOrigin: String = "", asDest: String = "", fetchPriority: String = "", hrefLang: String = "") {
         var attrs = ""
         if (rel != "") {
             attrs = "$attrs rel=\"${escapeHtml(rel)}\""
@@ -96,6 +96,10 @@ type HeadBuilder(var content: String = "") {
         }
         if (fetchPriority != "") {
             attrs = "$attrs fetchpriority=\"${escapeHtml(fetchPriority)}\""
+        }
+        // hreflang: the alternate-language link of a translated page.
+        if (hrefLang != "") {
+            attrs = "$attrs hreflang=\"${escapeHtml(hrefLang)}\""
         }
         content = "$content<link$attrs />"
     }
